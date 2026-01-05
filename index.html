@@ -20,16 +20,10 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        
         /* --- STARFIELD BACKGROUND --- */
-#starCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; /* Behind content, above mesh */
-    pointer-events: none;
-}
+        #starCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        
         /* --- BACKGROUND ANIMATIONS --- */
         .scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: var(--accent); z-index: 1000; transition: width 0.1s; box-shadow: 0 0 10px var(--accent); }
         .mesh-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
@@ -64,7 +58,6 @@
         .word { opacity: 0; transform: translateY(40px) skewY(5deg); display: inline-block; transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .word.animate { opacity: 1; transform: translateY(0) skewY(0deg); }
 
-        /* RESUME BUTTON STYLES */
         .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
         .btn-primary { background: var(--accent); color: white; border: none; padding: 1.2rem 2.5rem; border-radius: 16px; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 10px; transition: 0.4s; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2); }
         .btn-secondary { background: rgba(255, 255, 255, 0.05); color: white; border: 1px solid var(--glass-border); padding: 1.2rem 2.5rem; border-radius: 16px; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 10px; transition: 0.4s; }
@@ -87,11 +80,30 @@
             section { padding: 6rem 5% 3rem; }
             .card { padding: 2.5rem; }
             .hero-btns { justify-content: center; }
+            .profile-card { width: 220px; height: 220px; margin: 0 auto; }
         }
 
-        /* --- SUCCESS OVERLAY --- */
-        #success-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 3, 3, 0.95); z-index: 2000; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; backdrop-filter: blur(10px); }
-        .success-icon { color: #4ade80; margin-bottom: 1.5rem; animation: scaleUp 0.5s ease; }
+        /* --- SUCCESS OVERLAY (MOBILE OPTIMIZED) --- */
+        #success-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(3, 3, 3, 0.98); 
+            z-index: 2000; 
+            display: none; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+        }
+        .success-icon { color: #4ade80; margin-bottom: 1.5rem; animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        #success-overlay h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 1rem; letter-spacing: -1px; }
+        #success-overlay p { color: var(--text-dim); font-size: clamp(0.9rem, 3vw, 1.1rem); max-width: 300px; }
+
         @keyframes scaleUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
         /* --- FOOTER --- */
@@ -107,69 +119,35 @@
             .footer-content { grid-template-columns: 1fr; text-align: center; }
             .footer-status-item { justify-content: center; }
         }
+
         /* --- CUSTOM CURSOR --- */
-.cursor-dot, .cursor-outline {
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 9999;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
+        .cursor-dot, .cursor-outline { pointer-events: none; position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; transition: opacity 0.3s ease, transform 0.3s ease; }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid var(--accent); transition: all 0.15s ease-out; }
+        body.cursor-hover .cursor-outline { width: 70px; height: 70px; background-color: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.5); }
+        body.cursor-hover .cursor-dot { transform: translate(-50%, -50%) scale(0.5); }
 
-.cursor-dot {
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
-}
+        @media (min-width: 769px) { body { cursor: none; } a, button, .card, input, textarea { cursor: none; } }
+        @media (max-width: 768px) { .cursor-dot, .cursor-outline { display: none; } }
 
-.cursor-outline {
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--accent);
-    transition: all 0.15s ease-out; /* Slight lag for the ring */
-}
-
-/* Cursor hover state */
-body.cursor-hover .cursor-outline {
-    width: 70px;
-    height: 70px;
-    background-color: rgba(99, 102, 241, 0.1);
-    border-color: rgba(99, 102, 241, 0.5);
-}
-
-body.cursor-hover .cursor-dot {
-    transform: translate(-50%, -50%) scale(0.5);
-}
-
-/* Hide real cursor on desktop */
-@media (min-width: 769px) {
-    body { cursor: none; }
-    a, button, .card, input, textarea { cursor: none; }
-}
-
-/* Hide custom cursor on mobile */
-@media (max-width: 768px) {
-    .cursor-dot, .cursor-outline { display: none; }
-}
-
+        /* --- CONTACT FORM (MOBILE OPTIMIZED) --- */
         .contact-container { max-width: 900px; margin: 0 auto; background: linear-gradient(145deg, rgba(20,20,20,0.6), rgba(10,10,10,0.6)); padding: 5rem; border-radius: 40px; border: 1px solid var(--glass-border); }
-        input, textarea { width: 100%; background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 16px; color: white; margin-bottom: 2rem; transition: 0.3s; outline: none; }
-        input:focus { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+        @media (max-width: 768px) { .contact-container { padding: 3rem 1.5rem; border-radius: 24px; } }
+        input, textarea { width: 100%; background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 16px; color: white; margin-bottom: 2rem; transition: 0.3s; outline: none; font-size: 1rem; }
+        input:focus, textarea:focus { border-color: var(--accent); background: rgba(255,255,255,0.05); }
         .submit-btn { background: var(--accent); color: white; border: none; padding: 1.5rem; border-radius: 16px; font-weight: 700; cursor: pointer; width: 100%; font-size: 1.1rem; transition: 0.4s; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     </style>
 </head>
 <body>
     <canvas id="starCanvas"></canvas>
     <div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-outline" id="cursorOutline"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+    
     <div id="success-overlay">
         <i data-lucide="check-circle" class="success-icon" size="64"></i>
-        <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Transmission Complete</h2>
-        <p style="color: var(--text-dim); font-size: 1.1rem;">Redirecting to Home Node...</p>
+        <h2>Transmission Complete</h2>
+        <p>Redirecting to Home Node...</p>
     </div>
 
     <div class="scroll-progress" id="progressBar"></div>
@@ -215,7 +193,7 @@ body.cursor-hover .cursor-dot {
         <div class="card" data-tilt data-tilt-max="3">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h3 style="font-size: 2.4rem; margin-bottom: 0.5rem; line-height: 1.1;">Backend Developer</h3>
+                    <h3 style="font-size: clamp(1.8rem, 5vw, 2.4rem); margin-bottom: 0.5rem; line-height: 1.1;">Backend Developer</h3>
                     <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem;">HertzworkZ Internship | Jan — Apr 2025</p>
                 </div>
                 <i data-lucide="database" size="48" style="color: var(--accent); opacity: 0.5;"></i>
@@ -223,7 +201,7 @@ body.cursor-hover .cursor-dot {
             <div class="exp-grid">
                 <div class="exp-item">
                     <h4 style="margin-bottom: 1rem; font-size: 1.2rem;">Serverless Infrastructure</h4>
-                    <p style="color: var(--text-dim);">Engineered <b>AWS Lambda</b> functions.Managed high-velocity <b>DynamoDB</b> storage.</p>
+                    <p style="color: var(--text-dim);">Engineered <b>AWS Lambda</b> functions. Managed high-velocity <b>DynamoDB</b> storage.</p>
                 </div>
                 <div class="exp-item">
                     <h4 style="margin-bottom: 1rem; font-size: 1.2rem;">API Engineering</h4>
@@ -240,13 +218,17 @@ body.cursor-hover .cursor-dot {
                 <i data-lucide="shield-check" style="color: var(--accent); margin-bottom: 2rem;"></i>
                 <h3 style="margin-bottom: 1rem;">Hostel Management</h3>
                 <p style="margin-bottom: 2rem; color: var(--text-dim);">Role-based system managing mess cycles and feedback.</p>
-                <span class="tag">MongoDB</span> <span class="tag">Node.js</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="tag">MongoDB</span> <span class="tag">Node.js</span>
+                </div>
             </div>
             <div class="card" data-tilt>
                 <i data-lucide="user-plus" style="color: var(--accent); margin-bottom: 2rem;"></i>
                 <h3 style="margin-bottom: 1rem;">Job Ecosystem</h3>
                 <p style="margin-bottom: 2rem; color: var(--text-dim);">Full CRUD platform with Mongoose schema modeling.</p>
-                <span class="tag">Node.js</span> <span class="tag">Mongoose</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="tag">Node.js</span> <span class="tag">Mongoose</span>
+                </div>
             </div>
         </div>
     </section>
@@ -262,14 +244,14 @@ body.cursor-hover .cursor-dot {
             <div class="card" data-tilt>
                 <h4 style="color: var(--accent); margin-bottom: 1rem;">12th Grade</h4>
                 <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Don Bosco Convent School</p>
-                <h3 style="font-size: 2.2rem;">82.80% </h3>
+                <h3 style="font-size: 2.2rem;">82.80%</h3>
             </div>
         </div>
     </section>
 
     <section id="contact">
         <div class="contact-container" data-tilt data-tilt-max="2">
-            <h2 style="text-align: center; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 2rem; letter-spacing: -3px;">Contact</h2>
+            <h2 style="text-align: center; font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 2rem; letter-spacing: -3px;">Hire Me</h2>
             <form id="contact-form">
                 <input type="text" name="name" placeholder="Full Name" required>
                 <input type="email" name="email" placeholder="Email Address" required>
@@ -303,116 +285,69 @@ body.cursor-hover .cursor-dot {
 
     <script>
         // --- PREMIUM STARFIELD LOGIC ---
-const canvas = document.getElementById('starCanvas');
-const ctx = canvas.getContext('2d');
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        const starCount = 150;
+        let mouseX = 0;
+        let mouseY = 0;
 
-let stars = [];
-const starCount = 150;
-let mouseX = 0;
-let mouseY = 0;
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 50;
+            mouseY = (e.clientY - window.innerHeight / 2) / 50;
+        });
 
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+        class Star {
+            constructor() { this.init(); }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.speedY = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random();
+                this.twinkle = Math.random() * 0.02;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                const xOffset = mouseX * (this.size * 0.5);
+                const yOffset = (mouseY * (this.size * 0.5)) + (window.pageYOffset * this.size * 0.05);
+                ctx.arc(this.x + xOffset, this.y - yOffset % canvas.height + (yOffset < 0 ? canvas.height : 0), this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                this.opacity += this.twinkle;
+                if (this.opacity > 1 || this.opacity < 0.2) this.twinkle *= -1;
+                if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0;
+            }
+        }
 
-// Mouse tracking for parallax
-window.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX - window.innerWidth / 2) / 50;
-    mouseY = (e.clientY - window.innerHeight / 2) / 50;
-});
+        function createStars() { for (let i = 0; i < starCount; i++) { stars.push(new Star()); } }
+        function animateStars() { ctx.clearRect(0, 0, canvas.width, canvas.height); stars.forEach(star => { star.update(); star.draw(); }); requestAnimationFrame(animateStars); }
+        createStars(); animateStars();
 
-class Star {
-    constructor() {
-        this.init();
-    }
-
-    init() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 1.5;
-        this.speedX = (Math.random() - 0.5) * 0.2;
-        this.speedY = (Math.random() - 0.5) * 0.2;
-        this.opacity = Math.random();
-        this.twinkle = Math.random() * 0.02;
-    }
-
-    draw() {
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-        ctx.beginPath();
-        // Add parallax offset based on mouse and scroll
-        const xOffset = mouseX * (this.size * 0.5);
-        const yOffset = (mouseY * (this.size * 0.5)) + (window.pageYOffset * this.size * 0.05);
-        
-        ctx.arc(this.x + xOffset, this.y - yOffset % canvas.height + (yOffset < 0 ? canvas.height : 0), this.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        // Twinkle effect
-        this.opacity += this.twinkle;
-        if (this.opacity > 1 || this.opacity < 0.2) this.twinkle *= -1;
-
-        // Wrap around screen
-        if (this.x < 0) this.x = canvas.width;
-        if (this.x > canvas.width) this.x = 0;
-        if (this.y < 0) this.y = canvas.height;
-        if (this.y > canvas.height) this.y = 0;
-    }
-}
-
-function createStars() {
-    for (let i = 0; i < starCount; i++) {
-        stars.push(new Star());
-    }
-}
-
-function animateStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    stars.forEach(star => {
-        star.update();
-        star.draw();
-    });
-    requestAnimationFrame(animateStars);
-}
-
-createStars();
-animateStars();
+        // --- CUSTOM CURSOR ---
         const cursorDot = document.getElementById("cursorDot");
-const cursorOutline = document.getElementById("cursorOutline");
+        const cursorOutline = document.getElementById("cursorOutline");
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX; const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`; cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
+        });
 
-window.addEventListener("mousemove", (e) => {
-    const posX = e.clientX;
-    const posY = e.clientY;
+        const interactiveElements = document.querySelectorAll('a, button, .card, input, textarea, .logo');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => { document.body.classList.add('cursor-hover'); });
+            el.addEventListener('mouseleave', () => { document.body.classList.remove('cursor-hover'); });
+        });
 
-    // Direct follow for the dot
-    cursorDot.style.left = `${posX}px`;
-    cursorDot.style.top = `${posY}px`;
-
-    // Smooth animation for the outline ring
-    cursorOutline.animate({
-        left: `${posX}px`,
-        top: `${posY}px`
-    }, { duration: 500, fill: "forwards" });
-});
-
-// Detect hovers to expand the cursor
-const interactiveElements = document.querySelectorAll('a, button, .card, input, textarea, .logo');
-
-interactiveElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-        document.body.classList.add('cursor-hover');
-    });
-    el.addEventListener('mouseleave', () => {
-        document.body.classList.remove('cursor-hover');
-    });
-});
         lucide.createIcons();
         VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
 
@@ -425,7 +360,6 @@ interactiveElements.forEach(el => {
             lucide.createIcons();
         });
 
-        // Auto close mobile menu
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
@@ -459,6 +393,7 @@ interactiveElements.forEach(el => {
         }, { threshold: 0.15 });
         document.querySelectorAll('section').forEach(s => observer.observe(s));
 
+        // --- FORM SUBMISSION ---
         const scriptURL = 'https://script.google.com/macros/s/AKfycbyYZBBd4HxOQIMGx6nmZcinkLqturXaJJbdXXB7BtQQIrD9dt3iA1xncx6lTmkt_k7F/exec';
         const form = document.getElementById('contact-form');
         const overlay = document.getElementById('success-overlay');
@@ -466,6 +401,7 @@ interactiveElements.forEach(el => {
         form.addEventListener('submit', e => {
             e.preventDefault();
             const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
             btn.innerHTML = "SYSTEM PROCESSING...";
             
             fetch(scriptURL, { method: 'POST', body: new FormData(form)})
@@ -475,10 +411,12 @@ interactiveElements.forEach(el => {
                         overlay.style.display = 'none';
                         window.location.href = '#hero';
                         form.reset();
+                        btn.disabled = false;
                         btn.innerHTML = "Execute Send &rarr;";
-                    }, 2000);
+                    }, 3000);
                 })
                 .catch(error => {
+                    btn.disabled = false;
                     btn.innerHTML = "EXECUTION FAILED. RETRY?";
                     console.error('Error!', error.message);
                 });
